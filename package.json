@@ -3,7 +3,7 @@
   "version": "0.1.3",
   "description": "Full-screen photo viewing for React: the behavior (keys, swipe, scroll lock, paging) and the controls, in each site's own design.",
   "private": false,
-  "license": "SEE LICENSE IN LICENCA.md",
+  "license": "SEE LICENSE IN LICENSE.md",
   "author": "Sharadox <contact@sharadox.com>",
   "type": "module",
   "exports": {
@@ -22,9 +22,8 @@
   },
   "files": [
     "distribution",
-    "LICENCA.md",
     "LICENSE.md",
-    "NOTICE.md",
+    "source/license",
     "llms.txt",
     "CHANGELOG.md"
   ],
