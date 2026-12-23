@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/gallery-web-library",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Full-screen photo viewing for React: the behavior (keys, swipe, scroll lock, paging) and the controls, in each site's own design.",
   "private": false,
   "license": "SEE LICENSE IN LICENSE.md",
@@ -94,7 +94,7 @@
   },
   "homepage": "https://github.com/Sharadox/gallery-web-library#readme",
   "dependencies": {
-    "@sharadox/icon-web-library": "^0.6.2",
+    "@sharadox/icon-web-library": "0.9.1-development.94",
     "motion": "^14.14.0"
   }
 }
