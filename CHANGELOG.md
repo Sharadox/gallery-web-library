@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/gallery-web-library`, newest first.
 
+## 0.1.5
+
+Uses icon-web-library 0.9.1-development.94, so the Luis Pires Decor sites install one copy of it.
+
 ## 0.1.4
 
 License hub layout (LICENSE.md, texts in source/license), AGENTS.md, flat workspace paths, verb-named scripts and changelog entries for every version; no change to the code.
