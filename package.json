@@ -95,6 +95,6 @@
   "homepage": "https://github.com/Sharadox/gallery-web-library#readme",
   "dependencies": {
     "@sharadox/icon-web-library": "^0.10.0",
-    "motion": "^14.14.0"
+    "motion": "^15.0.3"
   }
 }
