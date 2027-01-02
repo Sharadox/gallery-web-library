@@ -1,7 +1,46 @@
 # @sharadox/gallery-web-library
 
-> Full-screen photo viewing for React: behavior and controls, styled by each site.
+> Full-screen photo viewing for React: the behavior (keys, swipe, scroll lock, paging) and the controls, in each site's own design.
 
-- /lightbox: <Lightbox count index onChange(index | null, step) label labels={ close, previous, next } classNames={ lightbox, control?, close, previous, next } strokes?={ close?, chevron? }>{(index, direction) => figure}</Lightbox> — click outside, Escape or close closes; chevrons, swipe (> 50 px) and arrow keys page (wrapping) when count > 1; locks page scroll (data-lenis-prevent); motion fade; render it in a portal to draw above everything
-- Depends on motion and @sharadox/icon-web-library. Peer: react. License: Sharadox Open Source License 0.3.0
-- Changes by version: CHANGELOG.md (in the package)
+Full documentation: https://sharadox.com/en/documentation/gallery-web-library
+
+Full-screen photo viewing for React: the behavior and the controls, in each site's own design.
+
+```tsx
+import { Lightbox } from "@sharadox/gallery-web-library/lightbox";
+
+<Lightbox
+  count={photos.length}
+  index={open}
+  onChange={(index) => setOpen(index)}
+  label={photo.alt}
+  labels={{ close: "Close", previous: "Previous photo", next: "Next photo" }}
+  classNames={styles}
+>
+  {(index, direction) => (
+    <figure className={styles.figure}>
+      <img src={photos[index].src} alt="" />
+      <figcaption>{photos[index].alt}</figcaption>
+    </figure>
+  )}
+</Lightbox>;
+```
+
+| Import       | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `…/lightbox` | `<Lightbox count index onChange label labels classNames strokes? children>`: closes on a click outside the photo, Escape or the close button; with several photos, the chevrons, a swipe and the arrow keys page through them (wrapping around); the page behind doesn't scroll while it's open. The site draws the photo (`children(index, direction)`, the direction of the last step for slides) and styles the backdrop and controls through `classNames`. To draw it above everything from anywhere, put it in a portal (for example `Portal` from `@sharadox/showcase-web-library`). |
+
+## Install
+
+```sh
+pnpm add @sharadox/gallery-web-library
+```
+
+## API
+
+Each export in a line: its signature and the first sentence of its JSDoc. Its properties, examples and the rest of its words: https://sharadox.com/en/documentation/gallery-web-library.
+
+### `@sharadox/gallery-web-library/lightbox`
+
+- `Lightbox(properties: LightboxProperties): Element`: A full-screen photo viewer's behavior and controls, in the site's own design.
+- `interface LightboxProperties`

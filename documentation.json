@@ -1,0 +1,94 @@
+{
+  "name": "@sharadox/gallery-web-library",
+  "description": "Full-screen photo viewing for React: the behavior (keys, swipe, scroll lock, paging) and the controls, in each site's own design.",
+  "homepage": "https://sharadox.com/en/documentation/gallery-web-library",
+  "install": "pnpm add @sharadox/gallery-web-library",
+  "guide": "Full-screen photo viewing for React: the behavior and the controls, in each site's own design.\n\n```tsx\nimport { Lightbox } from \"@sharadox/gallery-web-library/lightbox\";\n\n<Lightbox\n  count={photos.length}\n  index={open}\n  onChange={(index) => setOpen(index)}\n  label={photo.alt}\n  labels={{ close: \"Close\", previous: \"Previous photo\", next: \"Next photo\" }}\n  classNames={styles}\n>\n  {(index, direction) => (\n    <figure className={styles.figure}>\n      <img src={photos[index].src} alt=\"\" />\n      <figcaption>{photos[index].alt}</figcaption>\n    </figure>\n  )}\n</Lightbox>;\n```\n\n| Import       | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |\n| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |\n| `…/lightbox` | `<Lightbox count index onChange label labels classNames strokes? children>`: closes on a click outside the photo, Escape or the close button; with several photos, the chevrons, a swipe and the arrow keys page through them (wrapping around); the page behind doesn't scroll while it's open. The site draws the photo (`children(index, direction)`, the direction of the last step for slides) and styles the backdrop and controls through `classNames`. To draw it above everything from anywhere, put it in a portal (for example `Portal` from `@sharadox/showcase-web-library`). |",
+  "modules": [
+    {
+      "name": "lightbox",
+      "summary": "",
+      "exports": [
+        {
+          "name": "Lightbox",
+          "kind": "component",
+          "import": "@sharadox/gallery-web-library/lightbox",
+          "signatures": ["Lightbox(properties: LightboxProperties): Element"],
+          "summary": "A full-screen photo viewer's behavior and controls, in the site's own design. A click outside the photo, Escape or\nthe close button closes it; with several photos, the chevrons, a swipe and the arrow keys page through them,\nwrapping around. The page behind doesn't scroll while it's open (smooth scrolling included: `data-lenis-prevent`).\nThe site draws the photo (`children`) and styles everything through `classNames`; to draw it above everything from\nanywhere, put it in a portal.",
+          "examples": [
+            "<Lightbox count={photos.length} index={open} onChange={setOpen} label={photo.alt} labels={LABELS} classNames={styles}>\n  {(index) => <figure className={styles.figure}>…</figure>}\n</Lightbox>"
+          ],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "LightboxProperties",
+          "kind": "interface",
+          "import": "@sharadox/gallery-web-library/lightbox/type",
+          "signatures": ["interface LightboxProperties"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "count",
+              "type": "number",
+              "optional": false,
+              "summary": "How many photos it pages through; with one, it shows just that one (no paging).",
+              "default": ""
+            },
+            {
+              "name": "index",
+              "type": "number | null",
+              "optional": false,
+              "summary": "The photo shown, or null when closed.",
+              "default": ""
+            },
+            {
+              "name": "onChange",
+              "type": "(index: number | null, step: number) => void",
+              "optional": false,
+              "summary": "Shows another photo (or null to close), with the step that led there (+1, -1, or 0 for closing).",
+              "default": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false,
+              "summary": "The dialog's name for assistive technology: usually the shown photo's description.",
+              "default": ""
+            },
+            {
+              "name": "labels",
+              "type": "{ close: string; previous: string; next: string }",
+              "optional": false,
+              "summary": "The controls' names, in the visitor's language.",
+              "default": ""
+            },
+            {
+              "name": "classNames",
+              "type": "{ lightbox: string; control?: string; close: string; previous: string; next: string }",
+              "optional": false,
+              "summary": "The site's classes: the full-screen backdrop, and each control (a control gets `control` and its own).",
+              "default": ""
+            },
+            {
+              "name": "strokes",
+              "type": "{ close?: number; chevron?: number }",
+              "optional": true,
+              "summary": "Stroke widths of the controls' icons.",
+              "default": ""
+            },
+            {
+              "name": "children",
+              "type": "(index: number, direction: number) => ReactNode",
+              "optional": false,
+              "summary": "The shown photo, drawn by the site (its own figure, caption and animation): given its index and the direction of\nthe last step, for slides that follow the visitor.",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    }
+  ]
+}
